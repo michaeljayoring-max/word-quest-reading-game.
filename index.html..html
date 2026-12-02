@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Quest: Reading Challenge</title>
+<style>
+:root{--navy:#102653;--blue:#2364aa;--gold:#ffd166;--cream:#fff9ed;--green:#2e9d62;--red:#c94c61}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#102653,#2364aa);color:#17233b;min-height:100vh;padding:24px}
+main{max-width:780px;margin:auto;background:var(--cream);border:5px solid var(--gold);border-radius:24px;padding:26px;box-shadow:0 12px 35px #06142c88}
+h1{text-align:center;color:var(--navy);font-size:clamp(2rem,6vw,3.2rem);margin:0}
+.subtitle{text-align:center;color:#42618c;font-weight:bold;margin:8px 0 22px}
+.tag{display:inline-block;background:#e8f0ff;color:#214c87;padding:7px 12px;border-radius:99px;font-size:.85rem;font-weight:bold}
+h2{color:var(--navy);margin:18px 0 8px}
+.passage{background:white;border-left:6px solid var(--blue);padding:16px;border-radius:12px;line-height:1.65}
+.question{background:white;border:1px solid #d9e2f2;border-radius:14px;padding:15px;margin:13px 0}
+.question p{font-weight:bold;margin:0 0 10px}
+label{display:block;padding:8px;border-radius:8px;cursor:pointer}
+label:hover{background:#edf4ff}
+button{border:0;border-radius:12px;padding:12px 18px;font-weight:bold;font-size:1rem;cursor:pointer;margin:8px 8px 0 0}
+.primary{background:var(--blue);color:white}.secondary{background:#e6edf8;color:var(--navy)}
+#feedback{margin-top:16px;padding:14px;border-radius:12px;display:none;line-height:1.5}
+.good{background:#e4f6eb;color:#145b34}.retry{background:#fff0e7;color:#8b3b17}
+footer{text-align:center;color:#52617a;font-size:.85rem;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <div style="text-align:center"><span class="tag">FREE DIGITAL ENGLISH GAME</span></div>
+  <h1>🕵️ WORD QUEST</h1>
+  <div class="subtitle">READ • THINK • ANSWER • EARN POINTS</div>
+  <p><strong>Skill:</strong> Reading comprehension &nbsp; <strong>Level:</strong> Grade 7</p>
+  <h2>🎯 Mission</h2>
+  <p>Read the short passage carefully, then answer all five questions. Earn one point for every correct answer.</p>
+  <h2>📖 Reading Passage: The Community Garden</h2>
+  <div class="passage">
+    Every Saturday morning, a group of students visits an empty lot near their school. With help from their teacher and neighbors, they turn the space into a community garden. They remove rubbish, prepare the soil, and plant vegetables such as tomatoes, pechay, and eggplants. At first, some plants grow slowly because the soil is dry. The students solve the problem by collecting rainwater and taking turns watering the garden. After several weeks, the garden becomes green and full of fresh vegetables. The harvest is shared with families in the neighborhood. Through teamwork and patience, the students learn that small actions can make a positive difference in their community.
+  </div>
+  <form id="quiz">
+    <h2>🧩 Reading Challenges</h2>
+    <section class="question"><p>1. What is the main idea of the passage?</p>
+      <label><input type="radio" name="q1" value="a"> A. Students prepare for a sports competition.</label>
+      <label><input type="radio" name="q1" value="b"> B. Students and neighbors create a garden through teamwork.</label>
+      <label><input type="radio" name="q1" value="c"> C. Families buy vegetables from a market.</label>
+    </section>
+    <section class="question"><p>2. Where is the garden built?</p>
+      <label><input type="radio" name="q2" value="a"> A. In an empty lot near the school.</label>
+      <label><input type="radio" name="q2" value="b"> B. Beside a shopping mall.</label>
+      <label><input type="radio" name="q2" value="c"> C. Inside the classroom.</label>
+    </section>
+    <section class="question"><p>3. Why did some plants grow slowly at first?</p>
+      <label><input type="radio" name="q3" value="a"> A. The students forgot to plant them.</label>
+      <label><input type="radio" name="q3" value="b"> B. The soil was dry.</label>
+      <label><input type="radio" name="q3" value="c"> C. The garden had too many vegetables.</label>
+    </section>
+    <section class="question"><p>4. What did the students do to help the plants?</p>
+      <label><input type="radio" name="q4" value="a"> A. They collected rainwater and took turns watering.</label>
+      <label><input type="radio" name="q4" value="b"> B. They moved the garden to another town.</label>
+      <label><input type="radio" name="q4" value="c"> C. They stopped visiting the garden.</label>
+    </section>
+    <section class="question"><p>5. What lesson does the passage communicate?</p>
+      <label><input type="radio" name="q5" value="a"> A. Only adults can help a community.</label>
+      <label><input type="radio" name="q5" value="b"> B. Gardening is always easy.</label>
+      <label><input type="radio" name="q5" value="c"> C. Teamwork and patience help create positive change.</label>
+    </section>
+    <button class="primary" type="submit">Check My Score</button>
+    <button class="secondary" type="reset">Try Again</button>
+  </form>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <footer>WORD QUEST · #ServiceLearningEnglish<br>Created as a free classroom-ready reading activity.</footer>
+</main>
+<script>
+const answers={q1:"b",q2:"a",q3:"b",q4:"a",q5:"c"};
+const explanations={
+ q1:"The passage focuses on students and neighbors building and caring for a community garden.",
+ q2:"The first part says the students visit an empty lot near their school.",
+ q3:"The passage explains that the soil was dry.",
+ q4:"They collected rainwater and took turns watering the plants.",
+ q5:"The final sentence highlights teamwork, patience, and positive community action."
+};
+const form=document.getElementById("quiz"),box=document.getElementById("feedback");
+form.addEventListener("submit",e=>{
+ e.preventDefault();let score=0,details=[];
+ for(const [name,correct] of Object.entries(answers)){
+  const chosen=form.querySelector(`input[name="${name}"]:checked`);
+  if(chosen&&chosen.value===correct)score++;
+  details.push(`<p><strong>${name.toUpperCase()}:</strong> ${chosen&&chosen.value===correct?"Correct!":"Review this one."} ${explanations[name]}</p>`);
+ }
+ box.className=score>=4?"good":"retry";
+ box.innerHTML=`<h2>You got ${score} correct out of 5!</h2><p><strong>Correct answers:</strong> ${score} &nbsp; | &nbsp; <strong>Incorrect or unanswered:</strong> ${5-score}</p><p>${score===5?"Excellent work, Reading Detective!":score>=3?"Good effort! Review the explanations and try again.":"Keep practicing. Read the passage again and give it another try."}</p>${details.join("")}`;
+ box.style.display="block";box.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+form.addEventListener("reset",()=>{box.style.display="none";box.innerHTML="";});
+</script>
+</body>
+</html>
